@@ -31,7 +31,7 @@ def verify_answer(expect, answer) -> bool:
     last_line = non_empty_splits[-1]
     if len(last_line) > 20:
         last_line = last_line[-20:]
-    return bool(re.search(expect_re, last_line))
+    return bool(re.search(expect_re, last_line, re.IGNORECASE))
 
 
 def parse_test_case_name(case_name: str):
